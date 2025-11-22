@@ -1,0 +1,38 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ToDoList</title>
+    <link rel="stylesheet" href="{% static 'css/todolist.css' %}">
+    <!-- <link rel="stylesheet" href="../static/css/todolist.css"> -->
+</head>
+<body>
+    <div class="container">
+        <h1>To Do List</h1>
+    {#    <ul>#}
+    {#        <li>first</li>#}
+    {#        <li>first</li>#}
+    {#        <li>first</li>#}
+    {#        <li>first</li>#}
+    {#    </ul>#}
+
+        <form action="/addTodoItem/" method="post" class="todo-form">{% csrf_token %}
+            <input type="text" name="content">
+            <input type="submit" value="Add to do item">
+        </form>
+
+        <ul class="todo-list">
+            {% for i in all_items %}
+                <li class="todo-item">
+                    {{ i.content }}
+                    <form action="/deleteTodoItem/{{ i.id }}/" method="post">{% csrf_token %}
+                        <input type="submit" value="delete">
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
